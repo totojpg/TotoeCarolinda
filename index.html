@@ -917,7 +917,7 @@
 </div>
 
 <button id="music-toggle" aria-label="Musique">🎵</button>
-<audio id="bgMusic" loop preload="none"></audio>
+<audio id="bgMusic" loop preload="auto"></audio>
 
 <div id="petals"></div>
 
@@ -1523,16 +1523,29 @@
   const bgMusic = document.getElementById('bgMusic');
   const musicToggle = document.getElementById('music-toggle');
   let musicPlaying = false;
+  bgMusic.addEventListener('error', ()=>{
+    alert("La musique n'a pas pu être chargée. Vérifie que \"musique.mp3\" est bien dans le même dossier que index.html sur GitHub, avec exactement ce nom (minuscules, sans espace).");
+    musicToggle.textContent = '🎵';
+    musicPlaying = false;
+  });
   musicToggle.addEventListener('click', ()=>{
-    if(!bgMusic.src) return;
+    if(!bgMusic.src){
+      alert("Aucune musique configurée (variable musicUrl vide).");
+      return;
+    }
     if(musicPlaying){
       bgMusic.pause();
       musicToggle.textContent = '🎵';
+      musicPlaying = false;
     } else {
-      bgMusic.play().catch(()=>{});
-      musicToggle.textContent = '🔇';
+      bgMusic.play().then(()=>{
+        musicToggle.textContent = '🔇';
+        musicPlaying = true;
+      }).catch((err)=>{
+        console.error('Lecture musique impossible :', err);
+        alert("Impossible de lire la musique. Vérifie que le fichier musique.mp3 est bien au même endroit que index.html sur GitHub, avec exactement ce nom (minuscules).");
+      });
     }
-    musicPlaying = !musicPlaying;
   });
 
   // ============================================================
@@ -1565,7 +1578,10 @@
   // ============================================================
   const musicUrl = "musique.mp3"; // ex: "https://exemple.com/notre-chanson.mp3"
   if(musicUrl){
-    document.getElementById('bgMusic').src = musicUrl;
+    const bgMusicEl = document.getElementById('bgMusic');
+    bgMusicEl.src = musicUrl;
+    bgMusicEl.volume = 0.28; // volume de fond (0 à 1) : change ce chiffre si besoin
+    bgMusicEl.load();
   }
 
   // ============================================================
