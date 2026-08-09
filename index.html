@@ -916,6 +916,1681 @@
   <button id="lang-pt" onclick="setLang('pt')">PT-BR</button>
 </div>
 
+<button id="music-toggle" aria-label="Musique">🔇</button>
+<audio id="bgMusic" loop preload="auto"></audio>
+
+<div id="petals"></div>
+
+<nav id="vine-wrap">
+  <div class="dot" data-target="intro"></div>
+  <div class="dot" data-target="hero"></div>
+  <div class="dot" data-target="story"></div>
+  <div class="dot" data-target="ask"></div>
+  <div class="dot" data-target="gallery"></div>
+  <div class="dot" data-target="love"></div>
+  <div class="dot" data-target="stats"></div>
+  <div class="dot" data-target="letter"></div>
+  <div class="dot" data-target="closing"></div>
+</nav>
+
+<div id="slide-nav">
+  <button id="navUp" aria-label="Section précédente">▲</button>
+  <button id="navDown" aria-label="Section suivante">▼</button>
+</div>
+
+<!-- ============ SECTION 0 : INTRO — LE POUSSIN ET LA LETTRE ============ -->
+<section id="intro" class="locked-wait">
+  <div class="grass"></div>
+  <div id="chick-wrap" class="hidden-on-open">
+    <svg id="chick" width="150" height="150" viewBox="0 0 150 150" fill="none">
+      <!-- corps (petit, en bas) -->
+      <ellipse cx="70" cy="98" rx="26" ry="22" fill="#FBDD74"/>
+      <!-- aile -->
+      <g class="wing">
+        <path d="M48 96 C36 88 33 102 43 110 C51 108 53 100 48 96Z" fill="#F5CB4C"/>
+      </g>
+      <!-- grosse tête toute ronde -->
+      <circle cx="72" cy="55" r="42" fill="#FCE28A"/>
+      <!-- huppe -->
+      <path d="M64 15 C61 7 67 4 70 10 C73 4 79 7 76 15Z" fill="#F2994A"/>
+      <!-- joues roses -->
+      <circle cx="42" cy="62" r="7" fill="#F7B7C6" opacity=".8"/>
+      <circle cx="102" cy="62" r="7" fill="#F7B7C6" opacity=".8"/>
+      <!-- bec -->
+      <path d="M64 66 C64 72 80 72 80 66 C80 60 64 60 64 66Z" fill="#F2994A"/>
+      <!-- petite enveloppe tenue dans le bec -->
+      <g id="beak-envelope">
+        <rect x="78" y="58" width="30" height="20" rx="2" fill="#FFFDF8" stroke="#E28FA8" stroke-width="1.5" transform="rotate(6 93 68)"/>
+        <path d="M79 59 L93 69 L107 59" stroke="#E28FA8" stroke-width="1.5" fill="none" transform="rotate(6 93 68)"/>
+      </g>
+      <!-- yeux -->
+      <circle cx="55" cy="52" r="7" fill="#4A3145"/>
+      <circle cx="89" cy="52" r="7" fill="#4A3145"/>
+      <circle cx="57.5" cy="49" r="2.2" fill="white"/>
+      <circle cx="91.5" cy="49" r="2.2" fill="white"/>
+      <!-- petits pieds -->
+      <path d="M62 118 C62 123 66 125 69 121" stroke="#F2994A" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M78 118 C78 123 74 125 71 121" stroke="#F2994A" stroke-width="3" stroke-linecap="round" fill="none"/>
+    </svg>
+    <button id="envelope-btn" aria-label="Ouvrir la lettre" style="margin-top:26px;">
+      <svg width="90" height="64" viewBox="0 0 90 64" fill="none">
+        <rect x="2" y="2" width="86" height="60" rx="4" fill="#FFFDF8" stroke="#E28FA8" stroke-width="2"/>
+        <path d="M2 6 L45 40 L88 6" stroke="#E28FA8" stroke-width="2" fill="none"/>
+        <circle cx="45" cy="34" r="6" fill="#C96C8C"/>
+      </svg>
+    </button>
+    <svg id="mini-heart" width="26" height="24" viewBox="0 0 26 24" fill="none">
+      <path d="M13 22 C-2 12 3 -1 13 6 C23 -1 28 12 13 22Z" fill="#E28FA8"/>
+    </svg>
+    <p id="intro-hint" class="hidden-on-open" data-fr="clique sur la lettre" data-pt="clique na carta">clique sur la lettre</p>
+  </div>
+
+  <div id="intro-letter">
+    <span class="to script-accent" style="font-size:1.5rem;color:var(--tulip-deep);" data-fr="Pour Carolinda 🌷" data-pt="Para Carolinda 🌷">Pour Carolinda 🌷</span>
+    <p id="introLetterText" style="margin-top:.8rem;" data-fr="Un petit chicken m'a aidé à te livrer ceci. Ça fait un mois qu'on écrit notre histoire, et j'avais envie de te préparer une petite surprise rien qu'à toi." data-pt="Um chicken me ajudou a te entregar isso. Já faz um mês que estamos escrevendo nossa história, e eu queria te preparar uma surpresa só para você.">Un petit chicken m'a aidé à te livrer ceci. Ça fait un mois qu'on écrit notre histoire, et j'avais envie de te préparer une petite surprise rien qu'à toi.</p>
+    <span class="sign reveal-after-type" id="introSign">— Toto</span>
+    <div style="text-align:center;" class="reveal-after-type" id="introBtnWrap">
+      <button class="continue-btn" onclick="smoothScrollTo(document.getElementById('hero'))" data-fr="Découvrir 🌸" data-pt="Descobrir 🌸">Découvrir 🌸</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 1 : HERO ============ -->
+<section id="hero">
+  <svg class="bloom float" width="120" height="140" viewBox="0 0 120 140" fill="none">
+    <path d="M60 140 C60 90 60 70 60 50" stroke="#93AE8B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M60 100 C45 95 38 85 40 75 C52 78 60 88 60 100Z" fill="#6E8C68"/>
+    <path d="M60 40 C50 20 55 5 60 0 C65 5 70 20 60 40Z" fill="#E28FA8"/>
+    <path d="M60 40 C45 25 45 8 55 2 C58 15 58 30 60 40Z" fill="#C96C8C"/>
+    <path d="M60 40 C75 25 75 8 65 2 C62 15 62 30 60 40Z" fill="#E28FA8"/>
+  </svg>
+  <p class="eyebrow" data-fr="Depuis un mois déjà" data-pt="Já faz um mês">Depuis un mois déjà</p>
+  <h1 data-fr="1 mois" data-pt="1 mês">1 mois</h1>
+  <p class="names">Toto &amp; Carolinda</p>
+  <p class="date-range" id="dateRange" data-fr="11 juillet — 11 août 2026" data-pt="11 de julho — 11 de agosto de 2026">11 juillet — 11 août 2026</p>
+  <p class="scroll-hint" data-fr="glisse ↓" data-pt="deslize ↓">glisse ↓</p>
+</section>
+
+<!-- ============ SECTION 2 : HISTOIRE ============ -->
+<section id="story">
+  <svg class="bloom" width="90" height="90" viewBox="0 0 90 90" fill="none" style="margin-bottom:1.6rem;">
+    <ellipse cx="45" cy="45" rx="8" ry="8" fill="#D8A855"/>
+    <path d="M45 45 C30 30 15 30 10 15 C25 15 40 25 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+    <path d="M45 45 C60 30 75 30 80 15 C65 15 50 25 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+    <path d="M45 45 C30 60 15 60 10 75 C25 75 40 65 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+    <path d="M45 45 C60 60 75 60 80 75 C65 75 50 65 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+  </svg>
+  <h2 data-fr="Notre histoire commence" data-pt="Nossa história começa">Notre histoire commence</h2>
+  <p data-fr="Il y a onze mois, je t’ai envoyé un simple message… sans savoir qu’il allait donner naissance à notre histoire. Depuis, chaque jour passé à tes côtés est comme une nouvelle petite fleur qui s’ouvre, et aujourd’hui, cette fleur n’est que le début d’un magnifique bouquet." data-pt="Há onze meses, eu te mandei uma simples mensagem… sem saber que ela daria origem à nossa história. Desde então, cada dia ao seu lado é como uma nova florzinha se abrindo, e hoje, essa flor é só o começo de um lindo buquê.">Il y a onze mois, je t’ai envoyé un simple message… sans savoir qu’il allait donner naissance à notre histoire. Depuis, chaque jour passé à tes côtés est comme une nouvelle petite fleur qui s’ouvre, et aujourd’hui, cette fleur n’est que le début d’un magnifique bouquet.</p>
+</section>
+
+<!-- ============ SECTION 2bis : LE JOUR DE LA DEMANDE ============ -->
+<section id="ask">
+  <svg class="bloom" width="90" height="90" viewBox="0 0 90 90" fill="none" style="margin-bottom:1.6rem;">
+    <ellipse cx="45" cy="45" rx="8" ry="8" fill="#D8A855"/>
+    <path d="M45 45 C30 30 15 30 10 15 C25 15 40 25 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+    <path d="M45 45 C60 30 75 30 80 15 C65 15 50 25 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+    <path d="M45 45 C30 60 15 60 10 75 C25 75 40 65 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+    <path d="M45 45 C60 60 75 60 80 75 C65 75 50 65 45 45Z" fill="#FFFDF8" stroke="#E8DCC8"/>
+  </svg>
+  <h2 data-fr="Le jour où je t'ai demandé" data-pt="O dia em que te pedi em namoro">Le jour où je t'ai demandé</h2>
+  <div class="frame" id="askFrame" style="max-width:220px;margin-bottom:1.6rem;">
+    <span>🌷</span><span data-fr="Ajoute une photo ici" data-pt="Adicione uma foto aqui">Ajoute une photo ici</span>
+  </div>
+  <p data-fr="Le 11 juillet, j’étais tellement heureux de te demander d’être ma copine. Et quand tu as dit oui, avec ce sourire magnifique, j’ai compris que je venais de vivre l’un des plus beaux jours depuis que nos chemins se sont croisés. Ce moment restera à jamais gravé dans mon cœur, comme l’un des plus précieux souvenirs de notre histoire." data-pt="No dia 11 de julho, eu estava tão feliz por te pedir em namoro. E quando você disse sim, com aquele sorriso lindo, eu entendi que tinha acabado de viver um dos dias mais bonitos desde que nossos caminhos se cruzaram. Esse momento vai ficar gravado para sempre no meu coração, como uma das lembranças mais preciosas da nossa história.">Le 11 juillet, j’étais tellement heureux de te demander d’être ma copine. Et quand tu as dit oui, avec ce sourire magnifique, j’ai compris que je venais de vivre l’un des plus beaux jours depuis que nos chemins se sont croisés. Ce moment restera à jamais gravé dans mon cœur, comme l’un des plus précieux souvenirs de notre histoire.</p>
+</section>
+
+<!-- ============ SECTION 3 : GALERIE ============ -->
+<section id="gallery">
+  <h2 data-fr="Nos petits instants" data-pt="Nossos pequenos momentos">Nos petits instants</h2>
+  <div class="grid" id="galleryGrid">
+    <div class="frame"><span>🌷</span><span data-fr="Ajoute une photo ici" data-pt="Adicione uma foto aqui">Ajoute une photo ici</span></div>
+    <div class="frame"><span>🌸</span><span data-fr="Ajoute une photo ici" data-pt="Adicione uma foto aqui">Ajoute une photo ici</span></div>
+    <div class="frame"><span>🌼</span><span data-fr="Ajoute une photo ici" data-pt="Adicione uma foto aqui">Ajoute une photo ici</span></div>
+    <div class="frame"><span>🌷</span><span data-fr="Ajoute une photo ici" data-pt="Adicione uma foto aqui">Ajoute une photo ici</span></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 4 : CE QUE J'AIME ============ -->
+<section id="love">
+  <h2 data-fr="Ce que j'aime chez toi" data-pt="O que eu amo em você">Ce que j'aime chez toi</h2>
+  <div class="petal-cards">
+    <div class="gift-card gift-1">
+      <button class="gift-front"><span class="gift-icon">🎁</span><span class="gift-hint" data-fr="Appuie pour découvrir" data-pt="Aperte para descobrir">Appuie pour découvrir</span></button>
+      <div class="gift-back"><span data-fr="Ta beauté extérieure, aussi éclatante que celle qui rayonne à l'intérieur de toi" data-pt="Sua beleza por fora, tão brilhante quanto a que existe dentro de você">Ta beauté extérieure, aussi éclatante que celle qui rayonne à l'intérieur de toi</span></div>
+    </div>
+    <div class="gift-card gift-2">
+      <button class="gift-front"><span class="gift-icon">🎁</span><span class="gift-hint" data-fr="Appuie pour découvrir" data-pt="Aperte para descobrir">Appuie pour découvrir</span></button>
+      <div class="gift-back"><span data-fr="Ta gentillesse, si naturelle qu'elle adoucit tout ce qu'elle touche, moi le premier" data-pt="Sua gentileza, tão natural que suaviza tudo o que toca, eu sendo o primeiro">Ta gentillesse, si naturelle qu'elle adoucit tout ce qu'elle touche, moi le premier</span></div>
+    </div>
+    <div class="gift-card gift-3">
+      <button class="gift-front"><span class="gift-icon">🎁</span><span class="gift-hint" data-fr="Appuie pour découvrir" data-pt="Aperte para descobrir">Appuie pour découvrir</span></button>
+      <div class="gift-back"><span data-fr="Comment tu me fais sentir, comme si ta présence était devenue mon endroit préféré" data-pt="Como você me faz sentir, como se sua presença tivesse se tornado meu lugar favorito">Comment tu me fais sentir, comme si ta présence était devenue mon endroit préféré</span></div>
+    </div>
+    <div class="gift-card gift-4">
+      <button class="gift-front"><span class="gift-icon">🎁</span><span class="gift-hint" data-fr="Appuie pour découvrir" data-pt="Aperte para descobrir">Appuie pour découvrir</span></button>
+      <div class="gift-back"><span data-fr="Ta façon de me raconter tes journées, où même les petits riens deviennent, dans ta bouche, de jolies histoires" data-pt="Seu jeito de me contar sobre o seu dia, onde até as coisinhas mais simples viram, na sua voz, histórias lindas">Ta façon de me raconter tes journées, où même les petits riens deviennent, dans ta bouche, de jolies histoires</span></div>
+    </div>
+    <div class="gift-card gift-5">
+      <button class="gift-front"><span class="gift-icon">🎁</span><span class="gift-hint" data-fr="Appuie pour découvrir" data-pt="Aperte para descobrir">Appuie pour découvrir</span></button>
+      <div class="gift-back"><span data-fr="Ta douceur qui se glisse dans les petits gestes, ceux que tu ne remarques même plus mais que je garde précieusement" data-pt="Sua doçura que aparece nos pequenos gestos, aqueles que você nem repara mais, mas que eu guardo com carinho">Ta douceur qui se glisse dans les petits gestes, ceux que tu ne remarques même plus mais que je garde précieusement</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 5 : STATS ============ -->
+<section id="stats">
+  <h2 data-fr="En chiffres" data-pt="Em números">En chiffres</h2>
+  <div class="stat-row">
+    <div class="stat"><span class="num">31</span><span class="label" data-fr="jours à tes côtés" data-pt="dias ao seu lado">jours à tes côtés</span></div>
+    <div class="stat"><span class="num">∞</span><span class="label" data-fr="amour" data-pt="amor">amour</span></div>
+    <div class="stat"><span class="num">1</span><span class="label" data-fr="certitude : toi" data-pt="certeza: você">certitude : toi</span></div>
+  </div>
+</section>
+
+<!-- ============ SECTION 6 : LETTRE ============ -->
+<section id="letter">
+  <div class="envelope">
+    <span class="to" data-fr="Ma Carolinda," data-pt="Minha Carolinda,">Ma Carolinda,</span>
+    <p id="finalLetterText" data-fr="Un mois avec toi, et déjà tout me semble plus léger, plus beau. Merci de rendre chaque instant ensemble aussi beau que les lys que tu aimes tant. J'ai hâte de tous ceux qu'on va encore construire, toi et moi." data-pt="Um mês com você, e tudo já parece mais leve, mais bonito. Obrigado por tornar cada momento juntos tão bonito quanto os lírios que você tanto ama. Estou ansioso por todos os outros que ainda vamos construir, eu e você.">
+      Un mois avec toi, et déjà tout me semble plus léger, plus beau.
+      Merci de rendre chaque instant ensemble aussi beau que les lys que tu aimes tant.
+      J'ai hâte de tous ceux qu'on va encore construire, toi et moi.
+    </p>
+    <span class="sign reveal-after-type" id="finalSign">— Toto</span>
+  </div>
+</section>
+
+<!-- ============ SECTION 7 : CLOSING ============ -->
+<section id="closing">
+  <svg class="bloom float" width="160" height="160" viewBox="0 0 160 160" fill="none">
+    <path d="M80 160 C80 120 80 100 80 80" stroke="#93AE8B" stroke-width="3"/>
+    <path d="M35 90 C25 75 15 75 10 60 C25 60 35 70 40 85Z" fill="#E28FA8" transform="rotate(-15 35 90)"/>
+    <path d="M125 90 C135 75 145 75 150 60 C135 60 125 70 120 85Z" fill="#D3B8E0" transform="rotate(15 125 90)"/>
+    <circle cx="80" cy="60" r="10" fill="#D8A855"/>
+    <path d="M80 60 C65 45 50 45 45 30 C60 30 75 40 80 60Z" fill="#FFFDF8"/>
+    <path d="M80 60 C95 45 110 45 115 30 C100 30 85 40 80 60Z" fill="#FFFDF8"/>
+    <path d="M80 60 C65 75 50 75 45 90 C60 90 75 80 80 60Z" fill="#FFFDF8"/>
+    <path d="M80 60 C95 75 110 75 115 90 C100 90 85 80 80 60Z" fill="#FFFDF8"/>
+  </svg>
+  <h2 data-fr="Joyeux 1 mois, mon amour 🌷" data-pt="Feliz 1 mês, meu amor 🌷">Joyeux 1 mois, mon amour 🌷</h2>
+  <p class="sub" data-fr="Merci d'exister. On continue de faire pousser ce jardin ensemble." data-pt="Obrigado por existir. Vamos continuar fazendo esse jardim crescer juntos.">Merci d'exister. On continue de faire pousser ce jardin ensemble.</p>
+  <p class="love-final"><span data-fr="Je t'aime tellement" data-pt="Eu te amo tanto">Je t'aime tellement</span><span class="heart-beat">❤️</span></p>
+  <button class="replay" onclick="smoothScrollTo(document.getElementById('hero'))" data-fr="Revivre le mois ↑" data-pt="Reviver o mês ↑">Revivre le mois ↑</button>
+</section>
+
+<script>
+  // ---- Sélecteur de langue ----
+  function setLang(lang){
+    document.querySelectorAll('[data-fr]').forEach(el=>{
+      const text = lang === 'pt' ? el.getAttribute('data-pt') : el.getAttribute('data-fr');
+      if(text !== null) el.textContent = text;
+    });
+    document.getElementById('lang-fr').classList.toggle('active', lang === 'fr');
+    document.getElementById('lang-pt').classList.toggle('active', lang === 'pt');
+    document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'fr';
+  }
+
+  // ---- Son de plume qui gratte le papier ----
+  let audioCtx = null;
+  function initAudio(){
+    if(!audioCtx){
+      try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+    }
+    if(audioCtx.state === 'suspended'){ audioCtx.resume(); }
+  }
+  function playScratch(){
+    if(!audioCtx) return;
+    const dur = 0.03;
+    const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let i=0;i<bufferSize;i++){
+      data[i] = (Math.random()*2-1) * (1 - i/bufferSize);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.value = 2800 + Math.random()*1800;
+    bandpass.Q.value = 1.4;
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0.018;
+    noise.connect(bandpass).connect(gainNode).connect(audioCtx.destination);
+    noise.start();
+  }
+
+  // ---- Petit clic quand on tourne une molette du cadenas ----
+  // ---- Petit clic mécanique quand on tourne une molette ----
+  function playTick(){
+    if(!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const dur = 0.045;
+    const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let j=0;j<bufferSize;j++){
+      data[j] = (Math.random()*2-1) * Math.pow(1 - j/bufferSize, 2);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.value = 1400 + Math.random()*800;
+    bandpass.Q.value = 2.8;
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.11;
+    noise.connect(bandpass).connect(gain).connect(audioCtx.destination);
+    noise.start(now);
+  }
+
+  // ---- Clic métallique + petit thump chaud quand le cadenas s'ouvre ----
+  function playLockOpen(){
+    if(!audioCtx) return;
+    const now = audioCtx.currentTime;
+
+    // déclic métallique du mécanisme (bruit filtré, pas un bip)
+    const dur = 0.06;
+    const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let j=0;j<bufferSize;j++){
+      data[j] = (Math.random()*2-1) * Math.pow(1 - j/bufferSize, 1.5);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const bandpass = audioCtx.createBiquadFilter();
+    bandpass.type = 'bandpass';
+    bandpass.frequency.value = 2100;
+    bandpass.Q.value = 2.2;
+    const noiseGain = audioCtx.createGain();
+    noiseGain.gain.value = 0.13;
+    noise.connect(bandpass).connect(noiseGain).connect(audioCtx.destination);
+    noise.start(now);
+
+    // thump grave du ressort qui se détend
+    const thump = audioCtx.createOscillator();
+    thump.type = 'sine';
+    thump.frequency.setValueAtTime(190, now);
+    thump.frequency.exponentialRampToValueAtTime(85, now + 0.16);
+    const thumpGain = audioCtx.createGain();
+    thumpGain.gain.setValueAtTime(0.1, now);
+    thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+    thump.connect(thumpGain).connect(audioCtx.destination);
+    thump.start(now);
+    thump.stop(now + 0.22);
+
+    // légère résonance chaude qui traîne
+    const warm = audioCtx.createOscillator();
+    warm.type = 'sine';
+    warm.frequency.value = 650;
+    const warmGain = audioCtx.createGain();
+    warmGain.gain.setValueAtTime(0, now + 0.05);
+    warmGain.gain.linearRampToValueAtTime(0.035, now + 0.13);
+    warmGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+    warm.connect(warmGain).connect(audioCtx.destination);
+    warm.start(now + 0.05);
+    warm.stop(now + 0.65);
+  }
+
+  // ---- Pépiement du poussin (deux tweets avec vibrato, plus organique) ----
+  function playChirp(){
+    if(!audioCtx) return;
+    const now = audioCtx.currentTime;
+    function tweet(startOffset){
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const vibrato = audioCtx.createOscillator();
+      const vibratoGain = audioCtx.createGain();
+      vibrato.frequency.value = 55;
+      vibratoGain.gain.value = 90;
+      vibrato.connect(vibratoGain).connect(osc.frequency);
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2000, now + startOffset);
+      osc.frequency.exponentialRampToValueAtTime(2800, now + startOffset + 0.05);
+      osc.frequency.exponentialRampToValueAtTime(1900, now + startOffset + 0.11);
+      gain.gain.setValueAtTime(0.001, now + startOffset);
+      gain.gain.linearRampToValueAtTime(0.045, now + startOffset + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + startOffset + 0.13);
+      osc.connect(gain).connect(audioCtx.destination);
+      vibrato.start(now + startOffset);
+      osc.start(now + startOffset);
+      osc.stop(now + startOffset + 0.14);
+      vibrato.stop(now + startOffset + 0.14);
+    }
+    tweet(0);
+    tweet(0.16);
+  }
+
+  // ---- Petit pop naturel (bruit filtré) quand on ouvre un cadeau ----
+  function playPop(){
+    if(!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const dur = 0.08;
+    const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for(let j=0;j<bufferSize;j++){
+      data[j] = (Math.random()*2-1) * Math.pow(1 - j/bufferSize, 1.2);
+    }
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+    const lowpass = audioCtx.createBiquadFilter();
+    lowpass.type = 'lowpass';
+    lowpass.frequency.setValueAtTime(280, now);
+    lowpass.frequency.exponentialRampToValueAtTime(1800, now + 0.06);
+    const gain = audioCtx.createGain();
+    gain.gain.value = 0.15;
+    noise.connect(lowpass).connect(gain).connect(audioCtx.destination);
+    noise.start(now);
+  }
+
+  // ---- Froissement de papier ----
+  function playCrinkle(){
+    if(!audioCtx) return;
+    const now = audioCtx.currentTime;
+    for(let k=0;k<3;k++){
+      const offset = k*0.045 + Math.random()*0.02;
+      const dur = 0.05;
+      const bufferSize = Math.floor(audioCtx.sampleRate * dur);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for(let j=0;j<bufferSize;j++){
+        data[j] = (Math.random()*2-1) * Math.pow(1 - j/bufferSize, 1.3);
+      }
+      const noise = audioCtx.createBufferSource();
+      noise.buffer = buffer;
+      const bandpass = audioCtx.createBiquadFilter();
+      bandpass.type = 'bandpass';
+      bandpass.frequency.value = 3500 + Math.random()*2500;
+      bandpass.Q.value = 1.2;
+      const gain = audioCtx.createGain();
+      gain.gain.value = 0.055;
+      noise.connect(bandpass).connect(gain).connect(audioCtx.destination);
+      noise.start(now + offset);
+    }
+  }
+
+  // ---- Déballage complet : froissement puis petit pop ----
+  function playGiftUnwrap(){
+    playCrinkle();
+    setTimeout(playPop, 110);
+  }
+
+  // ---- Confettis de papier qui s'envolent du cadeau ----
+  function spawnPaperPieces(card){
+    const colors = ['var(--tulip)','var(--tulip-deep)','var(--lily-gold)','var(--sage)','var(--lilac)'];
+    for(let i=0;i<12;i++){
+      const p = document.createElement('span');
+      p.className = 'paper-piece';
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+      p.style.left = (35 + Math.random()*30) + '%';
+      p.style.top = (35 + Math.random()*30) + '%';
+      p.style.setProperty('--tx', (Math.random()*180-90) + 'px');
+      p.style.setProperty('--ty', (Math.random()*-120-20) + 'px');
+      p.style.setProperty('--rot', (Math.random()*420-210) + 'deg');
+      p.style.animationDelay = (Math.random()*0.08) + 's';
+      card.appendChild(p);
+    }
+    setTimeout(()=>{
+      card.querySelectorAll('.paper-piece').forEach(p=>p.remove());
+    }, 950);
+  }
+
+  // ---- Animation d'écriture à la plume ----
+  function typeWriter(el, speed, onDone){
+    const text = el.textContent.trim();
+    el.textContent = '';
+    const cursor = document.createElement('span');
+    cursor.className = 'quill-cursor';
+    cursor.textContent = '🖋️';
+    el.appendChild(cursor);
+    let i = 0;
+    function step(){
+      if(i < text.length){
+        const ch = text[i];
+        cursor.insertAdjacentText('beforebegin', ch);
+        if(ch.trim() !== ''){
+          if(i % 2 === 0) playScratch();
+          cursor.classList.add('stroke');
+          setTimeout(()=>cursor.classList.remove('stroke'), 90);
+        }
+        i++;
+        const pause = /[,.;—]/.test(ch) ? speed*4 : speed;
+        setTimeout(step, pause);
+      } else {
+        cursor.remove();
+        if(onDone) onDone();
+      }
+    }
+    step();
+  }
+
+  // ---- Intro : clic sur la lettre du poussin ----
+  const envelopeBtn = document.getElementById('envelope-btn');
+  const introLetter = document.getElementById('intro-letter');
+  const introSection = document.getElementById('intro');
+  envelopeBtn.addEventListener('click', ()=>{
+    initAudio();
+    playChirp();
+    introSection.classList.add('opened');
+    introLetter.classList.add('show');
+    document.getElementById('chick-wrap').classList.add('flying-away');
+    setTimeout(()=>{
+      typeWriter(document.getElementById('introLetterText'), 60, ()=>{
+        document.getElementById('introSign').classList.add('revealed');
+        document.getElementById('introBtnWrap').classList.add('revealed');
+      });
+    }, 500);
+  });
+
+  // ---- Lettre finale : écriture au défilement dans la section ----
+  let finalLetterTyped = false;
+  const finalLetterSection = document.getElementById('letter');
+  const finalLetterObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && !finalLetterTyped){
+        finalLetterTyped = true;
+        initAudio();
+        typeWriter(document.getElementById('finalLetterText'), 55, ()=>{
+          document.getElementById('finalSign').classList.add('revealed');
+        });
+      }
+    });
+  },{threshold:0.4});
+  finalLetterObserver.observe(finalLetterSection);
+
+  // ---- Falling petals ----
+  const petalLayer = document.getElementById('petals');
+  const petalColors = ['#E28FA8','#F7DCE4','#D3B8E0','#FFFDF8'];
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    const size = 8 + Math.random()*10;
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.width = size+'px';
+    p.style.height = size+'px';
+    p.style.borderRadius = '0 60% 0 60%';
+    p.style.background = petalColors[Math.floor(Math.random()*petalColors.length)];
+    p.style.animationDuration = (10 + Math.random()*12) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    petalLayer.appendChild(p);
+  }
+
+  // ---- Scroll fluide et lent (utilisé partout à la place de scrollIntoView) ----
+  function smoothScrollTo(target, duration){
+    duration = duration || 1000;
+    document.body.classList.add('no-snap');
+    const startY = window.scrollY;
+    const endY = target.getBoundingClientRect().top + startY;
+    const startTime = performance.now();
+    function easeOutCubic(t){ return 1 - Math.pow(1-t, 3); }
+    function step(now){
+      const elapsed = now - startTime;
+      const t = Math.min(elapsed/duration, 1);
+      window.scrollTo({ top: startY + (endY-startY)*easeOutCubic(t), left:0, behavior:'instant' });
+      if(t<1){
+        requestAnimationFrame(step);
+      } else {
+        document.body.classList.remove('no-snap');
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---- Active dot on scroll ----
+  const sections = document.querySelectorAll('section');
+  const sectionList = Array.from(sections);
+  const dots = document.querySelectorAll('.dot');
+  const map = {};
+  dots.forEach(d => map[d.dataset.target] = d);
+
+  const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        dots.forEach(d=>d.classList.remove('active'));
+        map[entry.target.id]?.classList.add('active');
+      }
+    });
+    updateNavButtons();
+  },{threshold:0.5});
+  sections.forEach(s=>observer.observe(s));
+
+  dots.forEach(d=>{
+    d.addEventListener('click',()=>{
+      smoothScrollTo(document.getElementById(d.dataset.target));
+    });
+  });
+
+  // ---- Boutons de navigation slide par slide ----
+  const navUpBtn = document.getElementById('navUp');
+  const navDownBtn = document.getElementById('navDown');
+  function currentSectionIndex(){
+    let idx = 0, minDist = Infinity;
+    sectionList.forEach((s,i)=>{
+      const d = Math.abs(s.getBoundingClientRect().top);
+      if(d < minDist){ minDist = d; idx = i; }
+    });
+    return idx;
+  }
+  function updateNavButtons(){
+    const idx = currentSectionIndex();
+    navUpBtn.disabled = idx <= 0;
+    navDownBtn.disabled = idx >= sectionList.length-1;
+  }
+  navUpBtn.addEventListener('click', ()=>{
+    const idx = currentSectionIndex();
+    if(idx > 0) smoothScrollTo(sectionList[idx-1]);
+  });
+  navDownBtn.addEventListener('click', ()=>{
+    const idx = currentSectionIndex();
+    if(idx < sectionList.length-1) smoothScrollTo(sectionList[idx+1]);
+  });
+  updateNavButtons();
+
+  // ---- Galerie : les photos apparaissent une par une ----
+  let galleryRevealed = false;
+  const gallerySection = document.getElementById('gallery');
+  const galleryObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting && !galleryRevealed){
+        galleryRevealed = true;
+        document.querySelectorAll('#galleryGrid .frame').forEach((f,i)=>{
+          setTimeout(()=> f.classList.add('show'), i*650);
+        });
+      }
+    });
+  },{threshold:0.3});
+  galleryObserver.observe(gallerySection);
+
+  // ---- Cartes cadeaux "Ce que j'aime chez toi" ----
+  document.querySelectorAll('.gift-front').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      initAudio();
+      playGiftUnwrap();
+      const card = btn.closest('.gift-card');
+      spawnPaperPieces(card);
+      const back = btn.nextElementSibling;
+      btn.classList.add('opened');
+      back.style.display = 'flex';
+      requestAnimationFrame(()=>{
+        requestAnimationFrame(()=> back.classList.add('show'));
+      });
+    });
+  });
+
+  // ---- Musique de fond ----
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('music-toggle');
+  let musicPlaying = false;
+  bgMusic.addEventListener('error', ()=>{
+    alert("La musique n'a pas pu être chargée. Vérifie que \"musique.mp3\" est bien dans le même dossier que index.html sur GitHub, avec exactement ce nom (minuscules, sans espace).");
+    musicToggle.textContent = '🔇';
+    musicPlaying = false;
+  });
+  musicToggle.addEventListener('click', ()=>{
+    if(!bgMusic.src){
+      alert("Aucune musique configurée (variable musicUrl vide).");
+      return;
+    }
+    if(musicPlaying){
+      bgMusic.pause();
+      musicToggle.textContent = '🔇';
+      musicPlaying = false;
+    } else {
+      bgMusic.play().then(()=>{
+        musicToggle.textContent = '🎵';
+        musicPlaying = true;
+      }).catch((err)=>{
+        console.error('Lecture musique impossible :', err);
+        alert("Impossible de lire la musique. Vérifie que le fichier musique.mp3 est bien au même endroit que index.html sur GitHub, avec exactement ce nom (minuscules).");
+      });
+    }
+  });
+
+  // ============================================================
+  // POUR PERSONNALISER LES PHOTOS :
+  // remplace les liens ci-dessous par tes propres URLs d'images,
+  // et elles remplaceront automatiquement les cadres en pointillés.
+  // ============================================================
+ const photos = [
+  "photo1.jpg",
+  "photo2.jpg",
+  "photo3.jpg",
+  "photo4.jpg"
+];
+  const frames = document.querySelectorAll('#galleryGrid .frame');
+  photos.forEach((url,i)=>{
+    if(frames[i]){
+      frames[i].innerHTML = `<img src="${url}" alt="souvenir ${i+1}">`;
+    }
+  });
+
+  // Photo du jour où elle a dit oui : colle ton lien ici entre les guillemets
+  const askPhotoUrl = "demande.jpg"; // ex: "https://exemple.com/photo-oui.jpg"
+  if(askPhotoUrl){
+    document.getElementById('askFrame').innerHTML = `<img src="${askPhotoUrl}" alt="le jour où elle a dit oui">`;
+  }
+
+  // ============================================================
+  // MUSIQUE DE FOND : colle ici le lien vers ta musique (mp3/ogg).
+  // Le bouton 🎵 en haut à droite permet de la lancer/arrêter.
+  // ============================================================
+  const musicUrl = "musique.mp3"; // ex: "https://exemple.com/notre-chanson.mp3"
+  if(musicUrl){
+    const bgMusicEl = document.getElementById('bgMusic');
+    bgMusicEl.src = musicUrl;
+    bgMusicEl.volume = 0.14; // volume de fond (0 à 1) : change ce chiffre si besoin
+    bgMusicEl.load();
+  }
+
+  // ============================================================
+  // CADENAS À MOLETTES — change les 4 chiffres ci-dessous pour
+  // personnaliser le code (ex : votre date, "1107" pour le 11/07).
+  // Personnalise aussi le texte de l'indice juste au-dessus,
+  // dans le <p id="lockHint"> (attributs data-fr / data-pt).
+  // ============================================================
+  const LOCK_CODE = "1107";
+
+  let wheelValues = [0,0,0,0];
+  const lockScreen = document.getElementById('lock-screen');
+  const padlockSvg = document.getElementById('padlock-svg');
+  const combBody = document.getElementById('comb-body');
+  const lockError = document.getElementById('lock-error');
+  const sparkleLayer = document.getElementById('lock-sparkles');
+  const wheels = document.querySelectorAll('.wheel');
+
+  function spawnSparkles(){
+    const emojis = ['✨','🌸','🌷'];
+    for(let i=0;i<10;i++){
+      const s = document.createElement('span');
+      s.className = 'lock-sparkle';
+      s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      s.style.left = (30 + Math.random()*60) + '%';
+      s.style.top = (30 + Math.random()*40) + '%';
+      s.style.fontSize = (14 + Math.random()*10) + 'px';
+      s.style.animationDelay = (Math.random()*.3) + 's';
+      sparkleLayer.appendChild(s);
+    }
+    setTimeout(()=> sparkleLayer.innerHTML = '', 1200);
+  }
+
+  function unlockSite(){
+    initAudio();
+    playLockOpen();
+    padlockSvg.classList.add('opening');
+    spawnSparkles();
+    setTimeout(()=>{
+      lockScreen.classList.add('unlocked');
+      document.documentElement.classList.remove('locked');
+      // relance l'animation du poussin qui était gelée derrière le cadenas
+      document.getElementById('intro').classList.remove('locked-wait');
+      playChirp();
+    }, 550);
+    setTimeout(()=>{
+      lockScreen.style.display = 'none';
+    }, 1400);
+  }
+
+  function checkCode(){
+    const current = wheelValues.join('');
+    if(current === LOCK_CODE){
+      setTimeout(unlockSite, 200);
+    }
+  }
+
+  wheels.forEach((wheelEl, i)=>{
+    const digitEl = wheelEl.querySelector('.wheel-digit');
+    const upBtn = wheelEl.querySelector('.wheel-up');
+    const downBtn = wheelEl.querySelector('.wheel-down');
+
+    function setDigit(newVal, direction){
+      wheelValues[i] = newVal;
+      digitEl.classList.remove('spin-up','spin-down');
+      void digitEl.offsetWidth;
+      digitEl.classList.add(direction === 'up' ? 'spin-up' : 'spin-down');
+      setTimeout(()=>{ digitEl.textContent = newVal; }, 150);
+      checkCode();
+    }
+
+    upBtn.addEventListener('click', ()=>{
+      initAudio();
+      playTick();
+      setDigit((wheelValues[i] + 1) % 10, 'up');
+    });
+    downBtn.addEventListener('click', ()=>{
+      initAudio();
+      playTick();
+      setDigit((wheelValues[i] + 9) % 10, 'down');
+    });
+  });
+
+  // ---- Indice ----
+  document.getElementById('hintToggle').addEventListener('click', ()=>{
+    document.getElementById('lockHint').classList.toggle('show');
+  });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr" class="locked">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1 mois, toi & moi 🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Dancing+Script:wght@500;700&family=Quicksand:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     CONFIG RAPIDE — modifie ces valeurs pour personnaliser le site
+     ============================================================ */
+  :root{
+    --cream:#FFF9F4;
+    --blush:#F7DCE4;
+    --tulip:#E28FA8;
+    --tulip-deep:#C96C8C;
+    --lily:#FFFDF8;
+    --lily-gold:#D8A855;
+    --sage:#93AE8B;
+    --sage-deep:#6E8C68;
+    --plum:#4A3145;
+    --plum-soft:#7A5C6E;
+    --lilac:#D3B8E0;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--plum);
+    font-family:'Quicksand',sans-serif;
+    overflow-x:hidden;
+    scroll-snap-type:y proximity;
+    height:100vh;
+    overflow-y:scroll;
+  }
+  body.no-snap{scroll-snap-type:none;}
+  section{
+    min-height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    padding:8vh 6vw;
+    text-align:center;
+  }
+  h1,h2,.script{font-family:'Cormorant Garamond',serif;}
+  .script-accent{font-family:'Dancing Script',cursive;}
+
+  /* ---------- Petals falling ---------- */
+  #petals{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden;}
+  .petal{position:absolute;top:-40px;opacity:.75;animation:fall linear infinite;}
+  @keyframes fall{
+    to{transform:translateY(110vh) rotate(360deg);}
+  }
+
+  /* ---------- Side progress vine ---------- */
+  #vine-wrap{
+    position:fixed;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:20;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:14px;
+  }
+  .dot{
+    width:10px;height:10px;border-radius:50%;
+    background:var(--blush);
+    border:1px solid var(--tulip);
+    cursor:pointer;
+    transition:all .4s ease;
+  }
+  .dot.active{
+    background:var(--tulip);
+    transform:scale(1.5);
+    box-shadow:0 0 10px rgba(201,108,140,.5);
+  }
+  @media (max-width:640px){ #vine-wrap{right:10px; gap:10px;} .dot{width:8px;height:8px;} }
+
+  /* ---------- Boutons navigation slide par slide ---------- */
+  #slide-nav{
+    position:fixed;
+    left:50%;
+    bottom:18px;
+    transform:translateX(-50%);
+    z-index:20;
+    display:flex;
+    flex-direction:row;
+    gap:16px;
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  #slide-nav button{
+    width:42px;height:42px;
+    border-radius:50%;
+    border:1px solid var(--tulip);
+    background:var(--lily);
+    color:var(--tulip-deep);
+    font-size:.9rem;
+    cursor:pointer;
+    box-shadow:0 8px 18px -8px rgba(74,49,69,.5);
+    transition:all .25s ease;
+  }
+  #slide-nav button:hover{background:var(--tulip);color:#fff;}
+  #slide-nav button:disabled{opacity:.3;cursor:default;background:var(--lily);color:var(--tulip-deep);}
+  @media (max-width:640px){ #slide-nav{bottom:14px;gap:14px;} #slide-nav button{width:44px;height:44px;font-size:1rem;} }
+
+  /* ---------- Bouton musique ---------- */
+  #music-toggle{
+    position:fixed;
+    top:16px;
+    right:16px;
+    z-index:1001;
+    width:38px;height:38px;
+    border-radius:50%;
+    border:1px solid var(--blush);
+    background:var(--lily);
+    color:var(--tulip-deep);
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow:0 6px 18px -8px rgba(74,49,69,.35);
+    transition:all .25s ease;
+  }
+  #music-toggle:hover{background:var(--tulip);color:#fff;}
+
+  /* ---------- Flower SVG helpers ---------- */
+  .bloom{animation:bloomIn 1.4s cubic-bezier(.2,.8,.2,1) both;}
+  @keyframes bloomIn{
+    0%{transform:scale(.3) rotate(-8deg);opacity:0;}
+    100%{transform:scale(1) rotate(0);opacity:1;}
+  }
+  .sway{animation:sway 6s ease-in-out infinite;}
+  @keyframes sway{
+    0%,100%{transform:rotate(-2deg);}
+    50%{transform:rotate(2deg);}
+  }
+  .float{animation:floaty 5s ease-in-out infinite;}
+  @keyframes floaty{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-14px);}
+  }
+
+  /* ---------- Section 0 : Intro poussin + lettre ---------- */
+  #intro{
+    background:radial-gradient(circle at 50% 30%,var(--blush) 0%,var(--cream) 65%);
+    overflow:hidden;
+  }
+  #intro .grass{
+    position:absolute;
+    bottom:0;left:0;right:0;
+    height:12vh;
+    background:linear-gradient(180deg,transparent,rgba(147,174,139,.25));
+  }
+  #chick-wrap{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    animation:flyIn 2s cubic-bezier(.2,.8,.2,1) both;
+  }
+  /* tant que le site est verrouillé, on gèle les animations d'intro
+     pour qu'elles se rejouent proprement une fois le cadenas ouvert */
+  #intro.locked-wait #chick-wrap,
+  #intro.locked-wait #envelope-btn,
+  #intro.locked-wait #mini-heart,
+  #intro.locked-wait #intro-hint,
+  #intro.locked-wait #beak-envelope{
+    animation:none !important;
+  }
+  @keyframes flyIn{
+    0%{transform:translate(-70vw,-30vh) rotate(-12deg);}
+    60%{transform:translate(4vw,-2vh) rotate(4deg);}
+    100%{transform:translate(0,0) rotate(0deg);}
+  }
+  #chick-wrap.flying-away{
+    animation:flyAway 1.1s cubic-bezier(.4,0,.6,1) both;
+  }
+  @keyframes flyAway{
+    0%{transform:translate(0,0) rotate(0deg);opacity:1;}
+    100%{transform:translate(60vw,-50vh) rotate(20deg);opacity:0;}
+  }
+  #chick{
+    animation:bob .5s ease-in-out infinite;
+    transform-origin:bottom center;
+  }
+  @keyframes bob{
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-8px);}
+  }
+  .wing{
+    transform-origin:48px 96px;
+    animation:flap .35s ease-in-out infinite;
+  }
+  @keyframes flap{
+    0%,100%{transform:rotate(0deg);}
+    50%{transform:rotate(-35deg);}
+  }
+  .thread{stroke:#D8B98C;stroke-width:1.5;}
+  #beak-envelope{
+    animation:beakFadeOut .3s ease forwards;
+    animation-delay:1.85s;
+  }
+  @keyframes beakFadeOut{
+    to{opacity:0;}
+  }
+  #envelope-btn{
+    margin-top:26px;
+    cursor:pointer;
+    border:none;
+    background:none;
+    padding:0;
+    opacity:0;
+    transform:translateY(-50px) rotate(-8deg);
+    animation:dropIn .6s cubic-bezier(.34,1.56,.64,1) forwards, pulse 1.8s ease-in-out infinite;
+    animation-delay:1.9s, 2.6s;
+  }
+  @keyframes dropIn{
+    to{opacity:1;transform:translateY(0) rotate(0deg);}
+  }
+  #mini-heart{
+    position:absolute;
+    top:-6px;
+    right:-4px;
+    opacity:0;
+    animation:heartPop 1.4s ease forwards;
+    animation-delay:2.3s;
+  }
+  @keyframes heartPop{
+    0%{opacity:0;transform:translateY(0) scale(.5);}
+    30%{opacity:1;transform:translateY(-12px) scale(1.1);}
+    100%{opacity:0;transform:translateY(-34px) scale(.9);}
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.06);}
+  }
+  #intro-hint{
+    margin-top:1.2rem;
+    font-size:.85rem;
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    color:var(--sage-deep);
+    opacity:0;
+    animation:fadeUp 1s ease forwards;
+    animation-delay:2.6s;
+  }
+  @keyframes fadeUp{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
+  }
+  #intro-letter{
+    display:none;
+    max-width:480px;
+    background:var(--lily);
+    border-radius:10px;
+    padding:2.4rem 2rem;
+    box-shadow:0 24px 60px -20px rgba(74,49,69,.4);
+    animation:letterPop .6s cubic-bezier(.2,.8,.2,1) both;
+    font-family:'Cormorant Garamond',serif;
+  }
+  #intro-letter.show{display:block;}
+  @keyframes letterPop{
+    0%{opacity:0;transform:translateY(30px) scale(.9);}
+    100%{opacity:1;transform:translateY(0) scale(1);}
+  }
+  #intro-letter p{font-size:1.2rem;line-height:1.8;color:var(--plum);}
+  #intro-letter .sign{
+    display:block;margin-top:1rem;text-align:right;
+    font-family:'Dancing Script',cursive;font-size:1.4rem;color:var(--tulip-deep);
+  }
+  .continue-btn{
+    margin-top:1.8rem;
+    padding:.7rem 1.6rem;
+    border-radius:999px;
+    border:1px solid var(--tulip);
+    background:var(--tulip);
+    color:white;
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    cursor:pointer;
+    transition:all .3s ease;
+  }
+  .continue-btn:hover{background:var(--tulip-deep);}
+  .hidden-on-open{transition:opacity .4s ease;}
+  #intro.opened .hidden-on-open{opacity:0;pointer-events:none;}
+
+  .quill-cursor{
+    display:inline-block;
+    font-size:.75em;
+    transform-origin:75% 75%;
+    transform:rotate(-35deg);
+    margin-left:1px;
+    transition:transform .09s cubic-bezier(.3,0,.4,1);
+  }
+  .quill-cursor.stroke{
+    transform:rotate(-12deg) translate(1px,-4px) scale(1.12);
+  }
+  .reveal-after-type{
+    opacity:0;
+    transition:opacity .8s ease;
+  }
+  .reveal-after-type.revealed{opacity:1;}
+  #intro-letter #introLetterText,
+  #letter #finalLetterText{
+    font-family:'Caveat',cursive;
+    font-size:1.7rem;
+    font-weight:600;
+    line-height:1.45;
+    color:var(--plum);
+  }
+
+  /* ---------- Sélecteur de langue ---------- */
+  #lang-switch{
+    position:fixed;
+    top:16px;
+    left:16px;
+    z-index:1001;
+    display:flex;
+    background:var(--lily);
+    border-radius:999px;
+    padding:3px;
+    box-shadow:0 6px 18px -8px rgba(74,49,69,.35);
+    border:1px solid var(--blush);
+  }
+  #lang-switch button{
+    border:none;
+    background:none;
+    padding:.4rem .8rem;
+    font-family:'Quicksand',sans-serif;
+    font-size:.75rem;
+    font-weight:600;
+    letter-spacing:.03em;
+    color:var(--plum-soft);
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .3s ease;
+  }
+  #lang-switch button.active{
+    background:var(--tulip);
+    color:white;
+  }
+
+  /* ---------- Section 1 : Hero ---------- */
+  #hero .eyebrow{
+    letter-spacing:.35em;
+    text-transform:uppercase;
+    font-size:.7rem;
+    color:var(--sage-deep);
+    margin-bottom:1.2rem;
+    font-weight:600;
+  }
+  #hero h1{
+    font-size:clamp(3.2rem,12vw,7rem);
+    font-weight:600;
+    color:var(--tulip-deep);
+    line-height:1;
+  }
+  #hero .names{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.8rem,6vw,3rem);
+    color:var(--plum);
+    margin-top:1rem;
+  }
+  #hero .date-range{
+    margin-top:1.4rem;
+    font-size:.95rem;
+    color:var(--plum-soft);
+    letter-spacing:.05em;
+  }
+  #hero .scroll-hint{
+    position:absolute;
+    bottom:5vh;
+    font-size:.8rem;
+    color:var(--sage-deep);
+    letter-spacing:.15em;
+    text-transform:uppercase;
+    animation:floaty 2.4s ease-in-out infinite;
+  }
+
+  /* ---------- Section 2 : Histoire ---------- */
+  #story p{
+    max-width:560px;
+    font-size:clamp(1.1rem,2.6vw,1.5rem);
+    line-height:1.7;
+    color:var(--plum-soft);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+  }
+  #story h2{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    color:var(--tulip-deep);
+    margin-bottom:1.6rem;
+    font-weight:600;
+  }
+
+  /* ---------- Section 2bis : Le jour de la demande ---------- */
+  #ask p{
+    max-width:560px;
+    font-size:clamp(1.15rem,2.8vw,1.6rem);
+    line-height:1.75;
+    color:var(--plum-soft);
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-weight:500;
+  }
+  #ask h2{
+    font-size:clamp(1.6rem,4vw,2.4rem);
+    color:var(--tulip-deep);
+    margin-bottom:1.2rem;
+    font-weight:600;
+  }
+
+  /* ---------- Section 3 : Galerie ---------- */
+  #gallery h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--tulip-deep);margin-bottom:2rem;}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:16px;
+    max-width:520px;
+    width:100%;
+  }
+  .frame{
+    aspect-ratio:1/1.1;
+    border-radius:18px;
+    background:var(--blush);
+    border:2px dashed var(--tulip);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    color:var(--tulip-deep);
+    font-size:.8rem;
+    overflow:hidden;
+    transform:rotate(var(--r,0deg));
+  }
+  #galleryGrid .frame{
+    opacity:0;
+    transform:translateY(26px) scale(.92) rotate(var(--r,0deg));
+    transition:opacity 1.1s ease, transform 1.1s cubic-bezier(.2,.8,.2,1);
+  }
+  #galleryGrid .frame.show{
+    opacity:1;
+    transform:translateY(0) scale(1) rotate(var(--r,0deg));
+  }
+  .frame img{width:100%;height:100%;object-fit:cover;border-radius:16px;}
+  .frame:nth-child(1){--r:-3deg;}
+  .frame:nth-child(2){--r:2deg;}
+  .frame:nth-child(3){--r:2deg;}
+  .frame:nth-child(4){--r:-2deg;}
+
+  /* ---------- Section 4 : Ce que j'aime ---------- */
+  #love h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--tulip-deep);margin-bottom:2.4rem;}
+  .petal-cards{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    justify-content:center;
+    max-width:640px;
+  }
+  .gift-card{
+    width:150px;
+    position:relative;
+  }
+  .gift-front{
+    width:100%;
+    aspect-ratio:1/1;
+    border:none;
+    border-radius:20px 20px 20px 4px;
+    cursor:pointer;
+    position:relative;
+    background:repeating-linear-gradient(45deg,var(--tulip) 0 10px,var(--tulip-deep) 10px 20px);
+    box-shadow:0 10px 26px -14px rgba(74,49,69,.5);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    color:#fff;
+    overflow:hidden;
+    transition:transform .3s ease, opacity .3s ease;
+  }
+  .gift-front::before{
+    content:'';position:absolute;left:0;right:0;top:50%;height:16px;margin-top:-8px;
+    background:var(--lily-gold);
+  }
+  .gift-front::after{
+    content:'';position:absolute;top:0;bottom:0;left:50%;width:16px;margin-left:-8px;
+    background:var(--lily-gold);
+  }
+  .gift-icon{font-size:2.2rem;position:relative;z-index:2;filter:drop-shadow(0 2px 3px rgba(74,49,69,.3));}
+  .gift-hint{font-size:.66rem;position:relative;z-index:2;letter-spacing:.03em;text-align:center;padding:0 10px;}
+  .gift-front:hover{transform:scale(1.04);}
+  .gift-front.opened{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    animation:giftBurst .5s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes giftBurst{
+    0%{transform:scale(1) rotate(0deg); opacity:1;}
+    30%{transform:scale(1.16) rotate(-6deg); opacity:1;}
+    100%{transform:scale(0) rotate(18deg); opacity:0;}
+  }
+  .paper-piece{
+    position:absolute;
+    width:12px;height:12px;
+    border-radius:2px;
+    pointer-events:none;
+    opacity:1;
+    animation:paperFly .8s ease forwards;
+  }
+  @keyframes paperFly{
+    0%{opacity:1; transform:translate(0,0) rotate(0deg) scale(1);}
+    100%{opacity:0; transform:translate(var(--tx),var(--ty)) rotate(var(--rot)) scale(.4);}
+  }
+  .gift-back{
+    display:none;
+    background:var(--lily);
+    border:1px solid var(--blush);
+    border-radius:20px 20px 20px 4px;
+    padding:1.1rem 1.2rem;
+    min-height:150px;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 26px -14px rgba(201,108,140,.4);
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.02rem;
+    color:var(--plum);
+    opacity:0;
+    transform:scale(.85);
+    transition:opacity .5s ease, transform .5s cubic-bezier(.34,1.56,.64,1);
+  }
+  .gift-back.show{opacity:1;transform:scale(1);}
+
+  /* --- 5 papiers cadeaux différents --- */
+  .gift-card.gift-1 .gift-front{
+    background:repeating-linear-gradient(45deg,var(--tulip) 0 10px,var(--tulip-deep) 10px 20px);
+  }
+  .gift-card.gift-1 .gift-front::before,
+  .gift-card.gift-1 .gift-front::after{background:var(--lily-gold);}
+
+  .gift-card.gift-2 .gift-front{
+    background:
+      radial-gradient(var(--tulip-deep) 3px, transparent 3.5px) 0 0/20px 20px,
+      var(--blush);
+  }
+  .gift-card.gift-2 .gift-front::before,
+  .gift-card.gift-2 .gift-front::after{background:var(--tulip-deep);}
+  .gift-card.gift-2 .gift-front{color:var(--plum);}
+
+  .gift-card.gift-3 .gift-front{
+    background:repeating-linear-gradient(-45deg,var(--sage) 0 10px,var(--sage-deep) 10px 20px);
+  }
+  .gift-card.gift-3 .gift-front::before,
+  .gift-card.gift-3 .gift-front::after{background:var(--lily-gold);}
+
+  .gift-card.gift-4 .gift-front{
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.3) 0 5px, transparent 5px 24px),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 5px, transparent 5px 24px),
+      var(--lilac);
+  }
+  .gift-card.gift-4 .gift-front::before,
+  .gift-card.gift-4 .gift-front::after{background:var(--tulip-deep);}
+
+  .gift-card.gift-5 .gift-front{
+    background:repeating-linear-gradient(45deg,var(--lily-gold) 0 10px,var(--tulip) 10px 20px);
+  }
+  .gift-card.gift-5 .gift-front::before,
+  .gift-card.gift-5 .gift-front::after{background:var(--sage-deep);}
+
+  /* ---------- Section 5 : Stats ---------- */
+  #stats h2{font-size:clamp(1.6rem,4vw,2.2rem);color:var(--tulip-deep);margin-bottom:2.4rem;}
+  .stat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:2.6rem;
+    justify-content:center;
+  }
+  .stat{display:flex;flex-direction:column;align-items:center;}
+  .stat .num{
+    font-size:clamp(2.4rem,7vw,3.6rem);
+    font-weight:600;
+    color:var(--tulip-deep);
+    line-height:1;
+  }
+  .stat .label{
+    margin-top:.5rem;
+    font-size:.85rem;
+    color:var(--plum-soft);
+    max-width:150px;
+  }
+
+  /* ---------- Section 6 : Lettre ---------- */
+  #letter{background:linear-gradient(180deg,var(--cream),var(--blush) 60%,var(--cream));}
+  .envelope{
+    max-width:520px;
+    background:var(--lily);
+    border-radius:6px;
+    padding:2.6rem 2.2rem;
+    box-shadow:0 20px 50px -20px rgba(74,49,69,.35);
+    position:relative;
+    font-family:'Cormorant Garamond',serif;
+  }
+  .envelope .to{
+    font-family:'Dancing Script',cursive;
+    font-size:1.6rem;
+    color:var(--tulip-deep);
+    margin-bottom:1rem;
+    display:block;
+  }
+  .envelope p{
+    font-size:1.15rem;
+    line-height:1.8;
+    color:var(--plum);
+    text-align:left;
+  }
+  .envelope .sign{
+    display:block;
+    margin-top:1.4rem;
+    font-family:'Dancing Script',cursive;
+    font-size:1.5rem;
+    color:var(--tulip-deep);
+    text-align:right;
+  }
+
+  /* ---------- Section 7 : Closing ---------- */
+  #closing h2{
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(2.4rem,8vw,4rem);
+    color:var(--tulip-deep);
+  }
+  #closing .sub{
+    margin-top:1rem;
+    font-size:1rem;
+    color:var(--plum-soft);
+  }
+  #closing .love-final{
+    margin-top:1.6rem;
+    font-family:'Dancing Script',cursive;
+    font-size:clamp(1.8rem,6vw,2.6rem);
+    color:var(--tulip-deep);
+    display:flex;
+    align-items:center;
+    gap:.5rem;
+  }
+  #closing .love-final .heart-beat{
+    display:inline-block;
+    animation:heartBeat 1.1s ease-in-out infinite;
+  }
+  @keyframes heartBeat{
+    0%,100%{transform:scale(1);}
+    25%{transform:scale(1.25);}
+    45%{transform:scale(1);}
+    65%{transform:scale(1.18);}
+  }
+  .replay{
+    margin-top:2.4rem;
+    padding:.8rem 1.8rem;
+    border-radius:999px;
+    border:1px solid var(--tulip);
+    background:transparent;
+    color:var(--tulip-deep);
+    font-family:'Quicksand',sans-serif;
+    font-weight:600;
+    letter-spacing:.05em;
+    cursor:pointer;
+    transition:all .3s ease;
+  }
+  .replay:hover{background:var(--tulip);color:white;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  /* ============================================================
+     ÉCRAN DE VERROUILLAGE — CADENAS À CODE
+     ============================================================ */
+  html.locked, html.locked body{overflow:hidden;height:100vh;}
+  #lock-screen{
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 50% 30%,var(--blush) 0%,var(--cream) 70%);
+    transition:opacity .8s ease, visibility .8s ease;
+  }
+  #lock-screen.unlocked{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+  }
+  .lock-card{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.1rem;
+    padding:2.2rem 1.8rem;
+    max-width:340px;
+    width:88vw;
+    text-align:center;
+  }
+  .lock-title{
+    font-family:'Dancing Script',cursive;
+    font-size:1.7rem;
+    color:var(--tulip-deep);
+  }
+  .lock-sub{
+    font-size:.85rem;
+    color:var(--plum-soft);
+    margin-top:-.6rem;
+    letter-spacing:.02em;
+  }
+
+  /* --- Cadenas SVG --- */
+  #padlock-wrap{position:relative;}
+  #padlock-svg{overflow:visible;}
+  #padlock-shackle{
+    transform-origin:60px 46px;
+    transition:transform .55s cubic-bezier(.34,1.56,.64,1);
+  }
+  #padlock-svg.shake{animation:lockShake .45s ease;}
+  @keyframes lockShake{
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-8px);}
+    40%{transform:translateX(7px);}
+    60%{transform:translateX(-5px);}
+    80%{transform:translateX(4px);}
+  }
+  #padlock-svg.opening #padlock-shackle{
+    transform:translateY(-14px) rotate(-28deg);
+  }
+  #padlock-svg.opening #padlock-body{
+    animation:padlockPop .5s ease .1s both;
+  }
+  @keyframes padlockPop{
+    0%{transform:scale(1);}
+    40%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+  }
+  #lock-sparkles{position:absolute;inset:-20px;pointer-events:none;}
+  .lock-sparkle{
+    position:absolute;
+    opacity:0;
+    animation:sparklePop .9s ease forwards;
+  }
+  @keyframes sparklePop{
+    0%{opacity:0;transform:translateY(0) scale(.3) rotate(0deg);}
+    30%{opacity:1;}
+    100%{opacity:0;transform:translateY(-38px) scale(1) rotate(90deg);}
+  }
+
+  /* --- Points du code (retiré, remplacé par les molettes) --- */
+
+  /* --- Corps à molettes du cadenas --- */
+  .comb-body{
+    display:flex;
+    gap:8px;
+    background:linear-gradient(180deg,var(--tulip),var(--tulip-deep));
+    padding:14px 16px 16px;
+    border-radius:14px;
+    box-shadow:0 12px 26px -12px rgba(74,49,69,.5), inset 0 2px 3px rgba(255,255,255,.35);
+    margin-top:-6px;
+  }
+  .wheel{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .wheel-arrow{
+    border:none;
+    background:none;
+    color:rgba(255,255,255,.9);
+    font-size:.8rem;
+    line-height:1;
+    padding:4px 8px;
+    cursor:pointer;
+    transition:transform .15s ease, color .15s ease;
+  }
+  .wheel-arrow:hover{color:#fff;}
+  .wheel-arrow:active{transform:scale(.8);}
+  .wheel-window{
+    width:40px;
+    height:52px;
+    background:var(--lily);
+    border-radius:7px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    box-shadow:inset 0 3px 6px rgba(74,49,69,.35), inset 0 -2px 3px rgba(255,255,255,.5);
+  }
+  .wheel-digit{
+    display:inline-block;
+    font-family:'Quicksand',sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    color:var(--plum);
+  }
+  .wheel-digit.spin-up{animation:spinUp .3s ease;}
+  .wheel-digit.spin-down{animation:spinDown .3s ease;}
+  @keyframes spinUp{
+    0%{transform:translateY(0);opacity:1;}
+    45%{transform:translateY(-16px);opacity:0;}
+    55%{transform:translateY(16px);opacity:0;}
+    100%{transform:translateY(0);opacity:1;}
+  }
+  @keyframes spinDown{
+    0%{transform:translateY(0);opacity:1;}
+    45%{transform:translateY(16px);opacity:0;}
+    55%{transform:translateY(-16px);opacity:0;}
+    100%{transform:translateY(0);opacity:1;}
+  }
+  #comb-body.wrong{animation:lockShake .45s ease;}
+
+  /* --- Indice --- */
+  .hint-toggle{
+    margin-top:.3rem;
+    border:none;
+    background:none;
+    font-family:'Quicksand',sans-serif;
+    font-size:.78rem;
+    color:var(--sage-deep);
+    text-decoration:underline;
+    text-underline-offset:3px;
+    cursor:pointer;
+  }
+  .lock-hint{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:.95rem;
+    color:var(--plum-soft);
+    display:none;
+  }
+  .lock-hint.show{display:block;}
+
+  #lock-error{
+    min-height:1.2rem;
+    font-size:.8rem;
+    color:var(--tulip-deep);
+    opacity:0;
+    transition:opacity .3s ease;
+  }
+  #lock-error.show{opacity:1;}
+</style>
+</head>
+<body class="locked-body">
+
+<!-- ============ ÉCRAN DE VERROUILLAGE ============ -->
+<div id="lock-screen">
+  <div class="lock-card">
+    <div id="padlock-wrap">
+      <svg id="padlock-svg" width="120" height="130" viewBox="0 0 120 130" fill="none">
+        <path id="padlock-shackle" d="M35 56 V38 C35 20 45 10 60 10 C75 10 85 20 85 38 V56"
+              stroke="#D8A855" stroke-width="9" stroke-linecap="round" fill="none"/>
+        <g id="padlock-body">
+          <rect x="24" y="52" width="72" height="60" rx="12" fill="#E28FA8"/>
+          <rect x="24" y="52" width="72" height="60" rx="12" fill="url(#lockGrad)" opacity=".5"/>
+          <circle cx="60" cy="78" r="8" fill="#FFFDF8"/>
+          <rect x="56.5" y="80" width="7" height="14" rx="3" fill="#FFFDF8"/>
+        </g>
+        <defs>
+          <linearGradient id="lockGrad" x1="24" y1="52" x2="96" y2="112" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#C96C8C"/>
+            <stop offset="1" stop-color="#E28FA8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div id="lock-sparkles"></div>
+    </div>
+
+    <span class="lock-title" data-fr="Site verrouillé 🌷" data-pt="Site bloqueado 🌷">Site verrouillé 🌷</span>
+    <span class="lock-sub" data-fr="Entre notre code pour ouvrir" data-pt="Digite nosso código para abrir">Entre notre code pour ouvrir</span>
+
+    <div class="comb-body" id="comb-body">
+      <div class="wheel" data-wheel="0">
+        <button class="wheel-arrow wheel-up">▲</button>
+        <div class="wheel-window"><span class="wheel-digit">0</span></div>
+        <button class="wheel-arrow wheel-down">▼</button>
+      </div>
+      <div class="wheel" data-wheel="1">
+        <button class="wheel-arrow wheel-up">▲</button>
+        <div class="wheel-window"><span class="wheel-digit">0</span></div>
+        <button class="wheel-arrow wheel-down">▼</button>
+      </div>
+      <div class="wheel" data-wheel="2">
+        <button class="wheel-arrow wheel-up">▲</button>
+        <div class="wheel-window"><span class="wheel-digit">0</span></div>
+        <button class="wheel-arrow wheel-down">▼</button>
+      </div>
+      <div class="wheel" data-wheel="3">
+        <button class="wheel-arrow wheel-up">▲</button>
+        <div class="wheel-window"><span class="wheel-digit">0</span></div>
+        <button class="wheel-arrow wheel-down">▼</button>
+      </div>
+    </div>
+
+    <button class="hint-toggle" id="hintToggle" data-fr="Besoin d'un indice ? 🌱" data-pt="Precisa de uma dica? 🌱">Besoin d'un indice ? 🌱</button>
+    <p class="lock-hint" id="lockHint" data-fr="Indice : le jour où on s'est mis ensemble (JJMM) 🌷" data-pt="Dica: o dia em que ficamos juntos (DDMM) 🌷">Indice : le jour où on s'est mis ensemble (JJMM) 🌷</p>
+
+    <p id="lock-error" data-fr="Pas tout à fait... réessaie 🌸" data-pt="Quase... tenta de novo 🌸">Pas tout à fait... réessaie 🌸</p>
+  </div>
+</div>
+
+<div id="lang-switch">
+  <button id="lang-fr" class="active" onclick="setLang('fr')">FR</button>
+  <button id="lang-pt" onclick="setLang('pt')">PT-BR</button>
+</div>
+
 <button id="music-toggle" aria-label="Musique">🎵</button>
 <audio id="bgMusic" loop preload="auto"></audio>
 
