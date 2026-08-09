@@ -1523,6 +1523,21 @@
   const bgMusic = document.getElementById('bgMusic');
   const musicToggle = document.getElementById('music-toggle');
   let musicPlaying = false;
+  let musicGainNode = null;
+  const MUSIC_VOLUME = 0.10; // volume de fond (0 à 1) : change ce chiffre si besoin
+
+  // Sur mobile (surtout iOS Safari), la propriété .volume d'un <audio> est
+  // ignorée par le système. On route donc le son via Web Audio API, qui elle
+  // respecte bien le volume choisi, sur mobile comme sur desktop.
+  function setupMusicGain(){
+    if(musicGainNode) return;
+    initAudio();
+    const source = audioCtx.createMediaElementSource(bgMusic);
+    musicGainNode = audioCtx.createGain();
+    musicGainNode.gain.value = MUSIC_VOLUME;
+    source.connect(musicGainNode).connect(audioCtx.destination);
+  }
+
   bgMusic.addEventListener('error', ()=>{
     alert("La musique n'a pas pu être chargée. Vérifie que \"musique.mp3\" est bien dans le même dossier que index.html sur GitHub, avec exactement ce nom (minuscules, sans espace).");
     musicToggle.textContent = '🔇';
@@ -1538,6 +1553,7 @@
       musicToggle.textContent = '🔇';
       musicPlaying = false;
     } else {
+      setupMusicGain();
       bgMusic.play().then(()=>{
         musicToggle.textContent = '🎵';
         musicPlaying = true;
@@ -1580,7 +1596,6 @@
   if(musicUrl){
     const bgMusicEl = document.getElementById('bgMusic');
     bgMusicEl.src = musicUrl;
-    bgMusicEl.volume = 0.05; // volume de fond (0 à 1) : change ce chiffre si besoin
     bgMusicEl.load();
   }
 
